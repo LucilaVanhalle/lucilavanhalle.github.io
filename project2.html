@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Étude de cas UX/UI et intégration front-end de Lucila Vanhalle : conception et développement de Serim, application web de gestion de jeux de rôle sur table.">
+    <title>Serim - Etude de cas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@100..900&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <a href="#mainContent" class="skip-link">Aller au contenu principal</a>
+    <header>
+        <div class="logo"><a href="index.html#accueil">Lu'</a></div>
+        <nav class="barre-de-navigation" aria-label="Navigation principale">
+            <ul>
+                <li>
+                    <a href="index.html#accueil" aria-label="Retour à l'accueil">Accueil</a>
+                </li>
+                <li>
+                    <a href="index.html#a-propos" aria-label="Voir la section à propos">A propos</a>
+                </li>
+                <li>
+                    <a href="index.html#uxIntegration"
+                        aria-label="Voir les projets en UX/UI design et en intégration web">UX/UI Design et
+                        intégration web</a>
+                </li>
+                <li>
+                    <a href="index.html#courts-metrages" aria-label="Voir les courts-métrages">Cinéma et photo</a>
+                </li>
+                <li>
+                    <a href="index.html#contact" aria-label="Me contacter">Contact</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="case-study" id="mainContent" tabindex="-1">
+        <h1>Serim</h1>
+        <h2>Digitaliser le jeu de rôle sans surcharge cognitive</h2>
+        <h3>Contexte du projet</h3>
+        <p> Serim est le projet de fin d'année que j'ai réalisé pour valider mon DSP Assistant Intégrateur Web au CNAM.
+            Pendant deux mois à temps plein, j'ai travaillé en équipe avec deux camarades spécialisés en DevOps, Mathis
+            Masset et Pierre Herzog. Tandis qu'ils s'occupaient de l'API en Python et de la base de
+            données, j'ai pris en charge toute la partie UX/UI Design ainsi que l'intégration front-end en HTML, CSS et
+            JavaScript.</p>
+        <p>L'idée de départ venait de Mathis, qui voulait un outil pratique pour jouer au jeu de rôle sur table avec
+            ses amis à distance. Le principe : permettre aux joueurs et au maître du jeu de suivre et modifier les
+            données de la partie en temps réel (création de personnage, points de vie, sorts, inventaire, lancers de
+            dés) sur une seule et même interface.</p>
+
+        <h4>Mon point de départ : transformer mon regard novice en force</h4>
+        <p>Pour être honnête, j'ai longuement hésité avant d'accepter ce sujet. Je ne connaissais pas du tout l'univers
+            du jeu de rôle sur table et j'avais peur que ce manque de culture m'empêche d'avancer. Mais la vie est faite
+            de défis et je n'allais certainement pas laisser la peur me dicter mes choix. Je me suis justement servi de
+            ce regard novice pour me familiariser avec l'univers et comprendre mes propres difficultés face au sujet :
+            j'ai regardé des parties en ligne, décortiqué des fiches papier et posé des dizaines de
+            questions à Mathis.</p>
+        <p>Ce recul de débutante m'a tout de suite alertée sur un point. Si nous concevions l'application uniquement
+            pour son groupe d'amis déjà habitués aux règles, n'importe quel nouvel arrivant allait être complètement
+            largué. Je me suis donc positionnée comme la garante de la clarté et de l'accessibilité pour que l'outil
+            parle aussi bien aux novices qu'aux joueurs confirmés. J'en ai fait mon point d'honneur.</p>
+
+        <h4>Comment garder la clarté visuelle et la liberté d'une fiche papier tout en profitant des calculs
+            automatiques du numérique, sans submerger les débutants ni ralentir les joueurs habitués ?</h4>
+
+        <section class="project-steps">
+            <h3>Les étapes du projet</h3>
+            <!-- From Uiverse.io by javierBarroso -->
+            <div class="cards">
+                <a href="#section2" class="card">
+                    <div class="number">
+                        <p class="text">01</p>
+                    </div>
+
+                    <div class="icon">
+                        <i class="fa-brands fa-sistrix" aria-hidden="true"></i>
+                    </div>
+                    <p class="heading">Analyser les outils existants et identifier les besoins des joueurs</p>
+                </a>
+                <a href="#section3" class="card">
+                    <div class="number">
+                        <p class="text">02</p>
+                    </div>
+
+                    <div class="icon">
+                        <i class="fa-regular fa-user" aria-hidden="true"></i>
+                    </div>
+                    <p class="heading">Définir les personas et l'architecture de navigation</p>
+                </a>
+                <a href="#section4" class="card">
+                    <div class="number">
+                        <p class="text">03</p>
+                    </div>
+
+                    <div class="icon">
+                        <i class="fa-regular fa-lightbulb" aria-hidden="true"></i>
+                    </div>
+                    <p class="heading">Concevoir la charte graphique et les maquettes sur Figma</p>
+                </a>
+                <a href="#section5" class="card">
+                    <div class="number">
+                        <p class="text">04</p>
+                    </div>
+
+                    <div class="icon">
+                        <i class="fa-solid fa-pen-ruler" aria-hidden="true"></i>
+                    </div>
+                    <p class="heading">Intégrer l'interface en HTML, CSS et JavaScript</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- Section 2 : Analyser les outils existants et identifier les besoins des joueurs-->
+        <section id="section2">
+            <h3> 01 - Analyser les outils existants et identifier les besoins des joueurs</h3>
+            <h4>Ce qui bloque sur les outils actuels</h4>
+            <p>Pour comprendre comment fonctionnent les outils existants, j'ai lu pas mal de retours sur des forums de
+                joueurs et j'ai testé moi-même la création d'un personnage sur <span lang="en">D&amp;D Beyond</span>,
+                ainsi que la fiche papier du jeu <span lang="en">Mothership</span>.</p>
+            <p>J'ai constaté que sur papier, les informations sont regroupées par zones visuelles faciles à
+                repérer. En revanche, dès qu'on passe sur le numérique, on se retrouve face à d'énormes pavés de texte
+                et des formulaires qui ressemblent à des démarches administratives. Moi-même, en essayant de créer un
+                personnage pour tester, je me suis perdue dans les paragraphes. C'est exactement cette surcharge
+                cognitive qui décourage les débutants et fait perdre du temps en pleine partie.</p>
+
+            <h4>Mes objectifs de conception</h4>
+            <ol>
+                <li>Guider les débutants pas à pas avec des explications accessibles uniquement quand on en a besoin
+                </li>
+                <li>Permettre aux joueurs habitués et au maître du jeu d'avoir toutes leurs infos sous les yeux sans
+                    devoir scroller sans fin</li>
+                <li>Respecter l'ambiance des soirées jeu de rôle avec une interface sombre qui ne fatigue pas les yeux
+                </li>
+            </ol>
+        </section>
+
+        <!-- Section 3 : Définir les personas et l'architecture de navigation-->
+        <section id="section3">
+            <h3>02 - Définir les personas et l'architecture de navigation</h3>
+            <h4>Trois profils, trois façons de jouer</h4>
+            <p>Pour éviter de concevoir à l'aveugle, j'ai créé trois personas représentant les différents usages autour
+                d'une table : un joueur débutant qui a besoin d'être guidé, une joueuse habituée qui veut aller à
+                l'essentiel, et un maître du jeu qui doit piloter toute la partie d'un coup d'œil.</p>
+
+            <div class="personas-grille">
+                <figure class="livrable-visuel">
+                    <img src="photos_webp/serim_persona_lucas.webp"
+                        alt="Fiche persona de Lucas Dupont, joueur débutant de 22 ans. Profil : étudiant voulant se lancer dans le jeu de rôle avec ses amis à distance, il a peur de paraître ridicule et ne sait pas par où commencer. Freins : fatigue visuelle face aux gros paragraphes, manque de repères visuels, formulaires trop administratifs. Besoins : parcours étape par étape, aide visuelle par contraste et formes, infobulles d'explication."
+                        loading="lazy">
+                    <figcaption>Lucas Dupont — Joueur débutant</figcaption>
+                </figure>
+
+                <figure class="livrable-visuel">
+                    <img src="photos_webp/serim_persona_mathilde.webp"
+                        alt="Fiche persona de Mathilde Lavoisier, joueuse expérimentée de 28 ans. Profil : joue toutes les semaines depuis l'adolescence et veut digitaliser ses campagnes avec des règles alternatives. Freins : aides textuelles inutiles qui polluent son écran, manque de hiérarchie visuelle, interface qui ne rend pas honneur à l'ambiance. Besoins : interface épurée, possibilité de masquer les aides, vue d'un seul coup d'œil, recherche et filtres."
+                        loading="lazy">
+                    <figcaption>Mathilde Lavoisier — Joueuse expérimentée</figcaption>
+                </figure>
+
+                <figure class="livrable-visuel">
+                    <img src="photos_webp/serim_persona_marc.webp"
+                        alt="Fiche persona de Marc Lopez, maître du jeu de 35 ans. Profil : passionné de narration créant ses propres univers et règles maison. Freins : interfaces qui cassent l'ambiance, affichage non personnalisable, défilement trop long en plein combat. Besoins : hiérarchie visuelle claire, espace étalé pour une vue d'ensemble, recherche et filtres rapides."
+                        loading="lazy">
+                    <figcaption>Marc Lopez — Maître du jeu</figcaption>
+                </figure>
+            </div>
+
+            <h4>Organiser la navigation</h4>
+            <p>À partir de ces besoins, j'ai dessiné l'arborescence de l'application autour d'un tableau de bord
+                central qui sépare clairement l'espace Maître du Jeu et l'espace Joueur dès la connexion pour que
+                chacun sache tout de suite où aller.</p>
+            <figure class="livrable-visuel">
+                <img src="photos_webp/serim_architecture_nav.webp"
+                    alt="Diagramme d'architecture de navigation de Serim : depuis la page d'accueil, l'utilisateur passe par la connexion ou l'inscription pour arriver au tableau de bord central. Celui-ci se divise en quatre accès : campagnes en tant que Maître du jeu (créer ou ouvrir une campagne vers le dashboard campagne), déconnexion, mes fiches de personnage (créer un personnage), et campagnes en tant que joueur (rejoindre avec un code ou ouvrir une campagne existante, sélectionner ou créer un personnage, puis accéder au dashboard personnage). Des flèches de retour ramènent des deux dashboards vers le tableau de bord central."
+                    loading="lazy">
+                <figcaption>Architecture de navigation de l'application Serim.</figcaption>
+            </figure>
+        </section>
+
+        <!-- Section 4 : Concevoir la charte graphique et les maquettes sur Figma-->
+        <section id="section4">
+            <h3>03 - Concevoir la charte graphique et les maquettes sur Figma</h3>
+
+        </section>
+
+        <!-- Section 5 : Intégrer l'interface en HTML, CSS et JavaScript-->
+        <section id="section5">
+            <h3>04 - Intégrer l'interface en HTML, CSS et JavaScript</h3>
+
+        </section>
+
+        <!-- Section 6 : Ce que j'ai appris-->
+        <section id="section6">
+            <h3>Ce que j'ai appris</h3>
+            <p>
+            </p>
+        </section>
+        <a href="#mainContent" class="back-to-top" id="backToTop" aria-label="Retour en haut de la page"><i
+                class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
+    </main>
+
+    <footer>
+        <p>&copy; 2026. Lucila Vanhalle. Tous droits réservés.</p>
+    </footer>
+
+    <script src="https://kit.fontawesome.com/59793cee80.js" crossorigin="anonymous"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>

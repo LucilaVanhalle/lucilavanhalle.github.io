@@ -1179,3 +1179,25 @@ ol {
   pointer-events: none;
   cursor: not-allowed;
 }
+
+/* Grille 3 colonnes pour les fiches personas verticales */
+.personas-grille {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin: 2.5rem 0 3rem 0;
+}
+
+.personas-grille .livrable-visuel {
+  margin: 0;
+  padding: 14px;
+}
+
+@media screen and (max-width: 900px) {
+  .personas-grille {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
