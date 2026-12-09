@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
         content="Étude de cas UX/UI et intégration front-end de Lucila Vanhalle : conception et développement de Serim, application web de gestion de jeux de rôle sur table.">
-    <title>Serim - Etude de cas</title>
+    <title>Serim - Étude de cas</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@100..900&display=swap" rel="stylesheet">
@@ -94,7 +94,7 @@
                     <div class="icon">
                         <i class="fa-regular fa-user" aria-hidden="true"></i>
                     </div>
-                    <p class="heading">Définir les personas et l'architecture de navigation</p>
+                    <p class="heading">Définir les personas des joueurs et l'architecture de navigation du site</p>
                 </a>
                 <a href="#section4" class="card">
                     <div class="number">
@@ -102,7 +102,7 @@
                     </div>
 
                     <div class="icon">
-                        <i class="fa-regular fa-lightbulb" aria-hidden="true"></i>
+                        <i class="fa-solid fa-pen-ruler" aria-hidden="true"></i>
                     </div>
                     <p class="heading">Concevoir la charte graphique et les maquettes sur Figma</p>
                 </a>
@@ -112,7 +112,7 @@
                     </div>
 
                     <div class="icon">
-                        <i class="fa-solid fa-pen-ruler" aria-hidden="true"></i>
+                        <i class="fa-solid fa-code" aria-hidden="true"></i>
                     </div>
                     <p class="heading">Intégrer l'interface en HTML, CSS et JavaScript</p>
                 </a>
@@ -189,20 +189,110 @@
         <!-- Section 4 : Concevoir la charte graphique et les maquettes sur Figma-->
         <section id="section4">
             <h3>03 - Concevoir la charte graphique et les maquettes sur Figma</h3>
+            <h4>Esquisser les écrans avec des wireframes</h4>
+            <p>Avant de poser les couleurs du thème sombre, j'ai d'abord travaillé la structure en niveaux de gris pour
+                me concentrer sur les fonctionnalités.</p>
+            <p>Pour structurer mes écrans sur Figma, je me suis appuyée sur ce que j'avais appris en faisant des
+                recherches sur les principes d'ergonomie et en m'appuyant sur la
+                psychologie cognitive :</p>
+            <ul>
+                <li><strong>Découper la création de personnage en 5 étapes (loi de Hick) :</strong> plutôt qu'un
+                    long
+                    formulaire décourageant, le joueur avance onglet par onglet (Classe, Race, <span
+                        lang="en">Background</span>, Compétences, Équipement) en cliquant sur des cartes visuelles, un
+                    peu comme dans un jeu vidéo, avec un panneau récapitulatif qui se remplit à droite.</li>
+                <li><strong>Une mise en page paysage façon dossier à onglets :</strong> inspirée d'interfaces de
+                    tableaux de bord, l'organisation en trois colonnes permet de garder les infos essentielles fixes à
+                    l'écran et d'éviter de scroller pendant la partie.</li>
+                <li><strong>Des aides masquées par défaut :</strong> les infobulles d'explication n'apparaissent qu'au
+                    survol d'une icône « ? » et peuvent même être désactivées dans les paramètres pour ne pas gêner les
+                    joueurs expérimentés.</li>
+            </ul>
 
+            <figure class="livrable-visuel">
+                <div class="slider-box">
+                    <img id="img-wireframes-serim" src="photos_webp/serim_wireframe_tableaudebord.webp"
+                        alt="Wireframe en niveaux de gris du tableau de bord principal de Serim séparant l'espace Maître du Jeu et l'espace Joueur."
+                        loading="lazy">
+                    <button type="button" id="next-wireframes-serim" class="slider-btn btn-next"
+                        aria-label="Voir le wireframe suivant"><i class="fa-solid fa-arrow-right"
+                            aria-hidden="true"></i></button>
+                    <button type="button" id="prev-wireframes-serim" class="slider-btn btn-prev"
+                        aria-label="Revenir au wireframe précédent"><i class="fa-solid fa-arrow-left"
+                            aria-hidden="true"></i></button>
+                </div>
+                <figcaption id="legende-wireframes-serim">1/3 — Wireframe du tableau de bord principal : zonage des
+                    espaces Maître du Jeu et Joueur.</figcaption>
+            </figure>
+            <h4>Du wireframe en noir et blanc à l'interface colorée</h4>
+            <p>Comme les parties de jeu de rôle se jouent souvent le soir dans une ambiance tamisée, j'ai opté pour un
+                thème sombre doux pour les yeux.</p>
+
+            <figure class="livrable-visuel">
+                <div class="slider-box">
+                    <img id="img-serim" src="photos_webp/serim_maquette_tableaudebord.webp"
+                        alt="Tableau de bord principal de Serim séparant l'espace Maître du Jeu et l'espace Joueur."
+                        loading="lazy">
+                    <button type="button" id="next-serim" class="slider-btn btn-next"
+                        aria-label="Voir la vue suivante des maquettes"><i class="fa-solid fa-arrow-right"
+                            aria-hidden="true"></i></button>
+                    <button type="button" id="prev-serim" class="slider-btn btn-prev"
+                        aria-label="Revenir à la vue précédente des maquettes"><i class="fa-solid fa-arrow-left"
+                            aria-hidden="true"></i></button>
+                </div>
+                <figcaption id="legende-serim">1/3 — Tableau de bord principal : séparation entre espace Maître du Jeu
+                    et espace Joueur.</figcaption>
+            </figure>
         </section>
 
         <!-- Section 5 : Intégrer l'interface en HTML, CSS et JavaScript-->
         <section id="section5">
             <h3>04 - Intégrer l'interface en HTML, CSS et JavaScript</h3>
-
+            <h4>Passer de la maquette aux pages web</h4>
+            <p>Une fois les maquettes validées avec l'équipe, je suis passée au code. J'ai structuré la mise en page
+                avec CSS Grid pour les grands tableaux de bord en trois colonnes et Flexbox pour aligner les cartes, en
+                m'appuyant sur des variables CSS pour garder une cohérence sur tout le thème sombre.</p>
+            <p>Le plus gros défi a été le JavaScript. Comme il fallait que l'interface réagisse instantanément sans
+                recharger la page à chaque action, j'ai développé toute la logique interactive côté client : navigation
+                par
+                onglets, calcul automatique des bonus de caractéristiques, filtres de recherche en direct dans les sorts
+                et l'inventaire, mise à jour en temps réel du récapitulatif de personnage et fenêtres modales.</p>
+            <p>Enfin, j'ai préparé les échanges avec l'API Python de Mathis et Pierre grâce à <code>fetch()</code> et
+                <code>FormData</code>, ce qui permettait d'envoyer à la fois les champs texte des formulaires et les
+                images importées par les joueurs (avatars ou bannières de campagne).
+            </p>
+            <figure class="livrable-visuel">
+                <img src="photos_webp/capture_en_attendant.webp"
+                    alt="Capture d'écran de l'intégration finale en HTML, CSS et JavaScript de l'étape Compétences du créateur de personnage sur Serim."
+                    loading="lazy">
+                <figcaption>Rendu final codé en HTML, CSS et JavaScript de l'étape Compétences.</figcaption>
+            </figure>
         </section>
 
         <!-- Section 6 : Ce que j'ai appris-->
         <section id="section6">
             <h3>Ce que j'ai appris</h3>
-            <p>
+            <p>Ces deux mois sur Serim ont été hyper formateurs ! Au début, j'avais un peu peur de me lancer dans un
+                domaine que je ne connaissais pas mais j'ai réalisé qu'en UX Design, ne pas être experte du sujet est
+                commun et cela peut même aider
+                justement à poser les bonnes questions et à repérer ce qui n'est pas clair pour un débutant. Travailler
+                au quotidien avec Mathis et Pierre côté DevOps m'a aussi appris à vulgariser mes choix d'interface et à
+                comprendre comment les données circulent entre le front-end et une base de données.</p>
+            <p>Avec le recul, porter toute la conception UX/UI puis l'intégration front-end en solo m'a aussi montré
+                mes propres limites. Je vous avoue que mon côté designer a parfois imaginé des écrans très riches que
+                mon côté
+                intégratrice a ensuite eu du mal à coder dans les temps. De plus, notre mise en page pensée en format
+                paysage sur ordinateur reste encore à adapter pour les petits écrans. Ce sont exactement ces prises de
+                recul qui me servent aujourd'hui dans mes projets en Master 1 DIMI.
             </p>
+            <h4>Avec du recul et de nouvelles connaissances</h4>
+            <p>Maintenant que je suis en Master de Design d'Interface Multimédia et Internet, je me rends compte que
+                j'ai encore énormément de travail à faire sur ce projet. Je compte reprendre le projet avec Mathis afin
+                de l'améliorer. Pour cela, je commencerai par faire un audit de l'expérience utilisateur actuelle grâce
+                aux méthodes apprises en cours et me concentrer sur la lisibilité et l'accessibilité de l'interface car
+                je vois qu'il y a énormément de problèmes que je perçois dans l'interface actuelle.</p>
+            <p> Mais j'en reste tout de même fière car il s'agit de mon premier vrai projet en équipe et dans lequel
+                j'ai dû assimiler et appliquer des notions d'UX/UI.</p>
         </section>
         <a href="#mainContent" class="back-to-top" id="backToTop" aria-label="Retour en haut de la page"><i
                 class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
