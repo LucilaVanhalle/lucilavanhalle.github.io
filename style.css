@@ -1201,3 +1201,88 @@ ol {
     margin-right: auto;
   }
 }
+
+/* Limiter la taille des encadrés directement dans l'étude de cas */
+.livrable-visuel {
+  max-width: 850px;
+  margin: 2rem auto;
+}
+
+.livrable-visuel img {
+  max-height: 550px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  cursor: zoom-in;
+  transition: transform 0.2s ease;
+}
+
+.livrable-visuel img:hover {
+  transform: scale(1.01);
+}
+
+/* Fenêtre modale (Lightbox) pour agrandir les images */
+.lightbox-modale {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background-color: rgba(0, 0, 0, 0.88);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.lightbox-modale.active {
+  display: flex;
+}
+
+.lightbox-contenu {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lightbox-contenu img {
+  max-width: 100%;
+  max-height: 82vh;
+  width: auto;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox-legende {
+  color: #ffffff;
+  margin-top: 12px;
+  font-size: 1rem;
+  text-align: center;
+}
+
+.lightbox-fermer {
+  position: absolute;
+  top: -16px;
+  right: -16px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background-color: #ffffff;
+  color: #1a1a1a;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.lightbox-fermer:hover,
+.lightbox-fermer:focus {
+  background-color: #e0e0e0;
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Étude de cas UX Design de Lucila Vanhalle : recherche utilisateur, création de personas et wireframes de CineSwipe, une application mobile cinéphile gamifiée.">
+    <title>CineSwipe - Étude de cas UX Design</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@100..900&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <a href="#mainContent" class="skip-link">Aller au contenu principal</a>
+
+    <header>
+        <div class="logo"><a href="index.html#accueil">Lu'</a></div>
+        <nav class="barre-de-navigation" aria-label="Navigation principale">
+            <ul>
+                <li>
+                    <a href="index.html#accueil" aria-label="Retour à l'accueil">Accueil</a>
+                </li>
+                <li>
+                    <a href="index.html#a-propos" aria-label="Voir la section à propos">A propos</a>
+                </li>
+                <li>
+                    <a href="index.html#uxIntegration"
+                        aria-label="Voir les projets en UX/UI design et en intégration web">UX/UI Design et
+                        intégration web</a>
+                </li>
+                <li>
+                    <a href="index.html#courts-metrages" aria-label="Voir les courts-métrages">Cinéma et photo</a>
+                </li>
+                <li>
+                    <a href="index.html#contact" aria-label="Me contacter">Contact</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="case-study" id="mainContent" tabindex="-1">
+        <h1>CineSwipe</h1>
+        <h2>Transformer la découverte de films en une expérience ludique et sociale</h2>
+
+        <h3>Contexte du projet</h3>
+        <p>CineSwipe est un projet personnel d'application mobile que j'ai initié seule. Passionnée de cinéma, j'ai
+            voulu imaginer une plateforme où l'on peut swiper des films pour les ajouter à sa liste d'envies ou les
+            noter rapidement, tout en gagnant des points d'expérience (XP), des badges et des niveaux à mesure que
+            l'on regarde des œuvres.</p>
+        <p>L'objectif de départ était simple : sortir du défilement infini sur les plateformes de streaming et
+            encourager autant les cinéphiles que les spectateurs plus occasionnels à sortir de leur zone de confort en
+            rendant la découverte de nouveaux films amusante et gratifiante.</p>
+
+        <h4>Pourquoi ce projet me tient à cœur</h4>
+        <p> On a trois grands amours dans la vie : l'amour, l'amitié et la passion. Le cinéma a toujours eu cette place
+            et me suit continuellement tout au long de ma vie. J'ai commencé mes études supérieures dans le cinéma et
+            j'en ai même gardé mes plus précieux amis. Naturellement au fil de nos discussions,
+            j'ai forgé cette cinéphilie en groupe, en partageant des découvertes et des émotions avec ceux qui me sont
+            chers. Lars von Trier disait que nous devons faire les films que nous voulons voir. Eh bien, j'ai décidé de
+            faire l'application que je voudrais avoir en tant que cinéphile. </p>
+        <p>Entre mes études et mon travail à côté, j'ai dû mettre ce projet en pause par manque de temps et d'énergie
+            avant d'atteindre la phase de maquettage haute fidélité. Aujourd'hui en Master 1 Design d'Interface
+            Multimédia et Internet, je compte bien le reprendre de zéro avec les méthodes que j'ai apprises en
+            cours. Mais toute la phase de recherche utilisateur et d'architecture que j'avais déjà menée constitue une
+            base assez solide pour que j'aie envie de vous la partager ici.</p>
+
+        <h4>
+            Comment aider les utilisateurs à choisir rapidement un film adapté à leur humeur ou à leur groupe, tout en
+            les encourageant à explorer de nouvelles œuvres grâce à la gamification ?
+        </h4>
+
+        <section class="project-steps">
+            <h3>Les étapes du projet</h3>
+            <div class="cards">
+                <a href="#section2" class="card">
+                    <div class="number">
+                        <p class="text">01</p>
+                    </div>
+                    <div class="icon">
+                        <i class="fa-brands fa-sistrix" aria-hidden="true"></i>
+                    </div>
+                    <p class="heading">Mener une enquête qualitative auprès de 16 participants</p>
+                </a>
+
+                <a href="#section3" class="card">
+                    <div class="number">
+                        <p class="text">02</p>
+                    </div>
+                    <div class="icon">
+                        <i class="fa-regular fa-user" aria-hidden="true"></i>
+                    </div>
+                    <p class="heading">Synthétiser les retours en trois personas cibles</p>
+                </a>
+
+                <a href="#section4" class="card">
+                    <div class="number">
+                        <p class="text">03</p>
+                    </div>
+                    <div class="icon">
+                        <i class="fa-solid fa-pen-ruler" aria-hidden="true"></i>
+                    </div>
+                    <p class="heading">Esquisser les écrans sur papier puis en wireframes sur Figma</p>
+                </a>
+
+                <a href="#section5" class="card">
+                    <div class="number">
+                        <p class="text">04</p>
+                    </div>
+                    <div class="icon">
+                        <i class="fa-regular fa-lightbulb" aria-hidden="true"></i>
+                    </div>
+                    <p class="heading">Bilan et prochaines étapes pour la reprise du projet</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- Section 2 : Mener une enquête qualitative auprès de 16 participants -->
+        <section id="section2">
+            <h3>01 - Mener une enquête qualitative auprès de 16 participants</h3>
+            <h4>Comprendre comment on choisit vraiment un film</h4>
+            <p>Avant de dessiner le moindre écran, j'ai diffusé un questionnaire composé de 18 questions ouvertes
+                intitulé « Ton Expérience Cinéphile ». L'objectif n'était pas de récolter de simples statistiques mais
+                de comprendre le parcours réel des spectateurs : comment ils choisissent un film seuls ou entre amis,
+                ce qui les agace sur des applications comme Letterboxd, SensCritique ou Netflix et ce qui les motive
+                dans une application au quotidien.</p>
+            <p>J'ai recueilli 16 réponses complètes de profils très différents (étudiants en cinéma, agents d'accueil en
+                salle, data scientist, bibliothécaire, ingénieur...), allant de spectateurs qui regardent moins d'un
+                film par mois à des passionnés qui en voient un par jour.</p>
+
+            <h4>Ce qui est ressorti des réponses</h4>
+            <ol>
+                <li><strong>La fatigue face à trop de choix :</strong> plusieurs réponses décrivent le scroll
+                    infini sur les plateformes et la difficulté de trouver un film adapté à leur humeur du moment ou à
+                    un groupe d'amis.</li>
+                <li><strong>Le biais des notes affichées d'emblée :</strong> voir immédiatement la note moyenne ou des
+                    critiques avant d'avoir vu le film influence leur jugement ou risque de les spoiler.</li>
+                <li><strong>Le plaisir de garder une trace et de progresser :</strong> beaucoup apprécient de voir leur
+                    bibliothèque de films grandir, de consulter leurs statistiques de visionnage ou de relever des défis
+                    façon séries de jours sur Duolingo (donc gamification).</li>
+                <li><strong>La valeur de la recommandation humaine :</strong> l'avis d'un proche ou les listes
+                    communes entre amis pèsent bien plus lourd que les algorithmes des plateformes.</li>
+            </ol>
+        </section>
+
+        <!-- Section 3 : Synthétiser les retours en trois personas cibles -->
+        <section id="section3">
+            <h3>02 - Synthétiser les retours en trois personas cibles</h3>
+            <h4>Trois rapports au cinéma autour d'une même application</h4>
+            <p>En croisant les habitudes, les frustrations et les attentes recueillies dans mon enquête, j'ai construit
+                trois personas pour cadrer les futures fonctionnalités de CineSwipe :</p>
+
+            <div class="personas-grille">
+                <figure class="livrable-visuel">
+                    <img src="photos_webp/cineswipe_persona_emma.webp"
+                        alt="Fiche persona d'Emma, l'étudiante cinéphile : regarde un film par jour, fréquente les salles et utilise Letterboxd et SensCritique. Frustrations : manque de diversité dans les recommandations, peu d'informations techniques et spoilers involontaires. Besoins : catégorisation avancée par pays ou époque, masquage des notes avant visionnage et partage de listes."
+                        loading="lazy">
+                    <figcaption>Emma — L'étudiante cinéphile</figcaption>
+                </figure>
+
+                <figure class="livrable-visuel">
+                    <img src="photos_webp/cineswipe_persona_julien.webp"
+                        alt="Fiche persona de Julien, le cinéphile occasionnel : data scientist regardant 2 à 3 films par mois en couple ou entre amis sur Netflix et Prime Video. Frustrations : trop de choix sur les plateformes, manque de temps et notes visibles qui influencent son avis. Besoins : wishlist simple, masquage des notes avant visionnage et films en commun avec ses amis."
+                        loading="lazy">
+                    <figcaption>Julien — Le cinéphile occasionnel</figcaption>
+                </figure>
+
+                <figure class="livrable-visuel">
+                    <img src="photos_webp/cineswipe_persona_sofia.webp"
+                        alt="Fiche persona de Sofia, la Social Watcher : étudiante en Master MEEF qui organise régulièrement des soirées cinéma en colocation ou entre amis. Frustrations : difficulté à trouver un film qui plaît à tout le groupe et manque de suggestions par émotion. Besoins : système de vote en groupe, filtres par ambiance et espace de discussion après le film."
+                        loading="lazy">
+                    <figcaption>Sofia — La Social Watcher</figcaption>
+                </figure>
+            </div>
+            <h4>Structurer les parcours utilisateurs (User flows)</h4>
+            <p>À partir des besoins des trois personas, j'ai modélisé les parcours de chacun des cinq onglets de
+                l'application. L'écran principal de swipe repose sur quatre gestes directionnels :
+                gauche pour passer, haut pour classer dans une liste
+                personnalisée, droite pour ajouter à la liste « À voir » et bas pour marquer comme « Vu » et noter.
+                Les notes des amis restent masquées
+                par défaut dans des bulles cliquables pour éviter d'influencer l'utilisateur avant son choix.</p>
+
+            <figure class="livrable-visuel">
+                <div class="slider-box">
+                    <img id="img-flows-cineswipe" src="photos_webp/cineswipe_userflow_swipe.webp"
+                        alt="Diagramme user flow de l'écran principal Swipe de CineSwipe détaillant les quatre gestes directionnels (gauche, droite, haut, bas), l'accès aux bulles d'amis pour organiser une séance et le panneau d'informations techniques du film."
+                        loading="lazy">
+                    <button type="button" id="next-flows-cineswipe" class="slider-btn btn-next"
+                        aria-label="Voir le user flow suivant de CineSwipe"><i class="fa-solid fa-arrow-right"
+                            aria-hidden="true"></i></button>
+                    <button type="button" id="prev-flows-cineswipe" class="slider-btn btn-prev"
+                        aria-label="Revenir au user flow précédent de CineSwipe"><i class="fa-solid fa-arrow-left"
+                            aria-hidden="true"></i></button>
+                </div>
+                <figcaption id="legende-flows-cineswipe">1/5 — User flow de l'écran Swipe : quatre gestes directionnels,
+                    fiches techniques et bulles d'amis.</figcaption>
+            </figure>
+        </section>
+
+        <!-- Section 4 : Esquisser les écrans sur papier puis en wireframes sur Figma -->
+        <section id="section4">
+            <h3>03 - Esquisser les écrans sur papier puis en wireframes sur Figma</h3>
+            <h4>Du carnet de croquis aux premiers écrans</h4>
+            <p>À partir des besoins de mes trois personas, j'ai organisé l'application autour d'une barre de navigation
+                à cinq entrées (Explorer, Amis, Swipe au centre, Quêtes et Profil). J'ai d'abord dessiné chaque
+                écran au crayon sur papier avant de les mettre au propre
+                en wireframes sur Figma.</p>
+            <ul>
+                <li><strong>L'onglet Explorer :</strong> pensé pour éviter le scroll infini grâce à des entrées par
+                    thèmes populaires, tendances du moment et recommandations personnalisées (basées sur les goûts de
+                    l'utilisateur,
+                    similaires à ceux qu'il a aimés, recommandées par son cercle d'amis).</li>
+                <li><strong>L'onglet Quêtes (contenant les onglets Quêtes, Badges et Classement) :</strong> traduit
+                    l'aspect ludique en
+                    proposant des défis quotidiens ou d'exploration, comme par exemple découvrir un film d'un nouveau
+                    pays ou d'une autre
+                    époque, pour encourager la curiosité sans pression.</li>
+                <li><strong>L'onglet Profil (contenant les onglets Collections, Statistiques et Favoris) :</strong>
+                    rassemble les films à voir, l'historique des films vus et des statistiques personnalisées (temps
+                    cumulé, genres
+                    dominants, réalisateurs fétiches). C'est vraiment l'écran qui montre la personnalité de
+                    l'utilisateur.</li>
+            </ul>
+
+            <figure class="livrable-visuel">
+                <div class="slider-box">
+                    <img id="img-cineswipe" src="photos_webp/cineswipe_wireframe_explorer.webp"
+                        alt="Comparaison entre le croquis papier et le wireframe Figma de l'écran Explorer de CineSwipe : barre de recherche, sélections personnalisées, thèmes populaires et tendances."
+                        loading="lazy">
+                    <button type="button" id="next-cineswipe" class="slider-btn btn-next"
+                        aria-label="Voir la planche suivante de CineSwipe"><i class="fa-solid fa-arrow-right"
+                            aria-hidden="true"></i></button>
+                    <button type="button" id="prev-cineswipe" class="slider-btn btn-prev"
+                        aria-label="Revenir à la planche précédente de CineSwipe"><i class="fa-solid fa-arrow-left"
+                            aria-hidden="true"></i></button>
+                </div>
+                <figcaption id="legende-cineswipe">1/3 — Écran Explorer : du croquis papier au wireframe Figma pour
+                    chercher par thème, ambiance ou recommandation d'amis.</figcaption>
+            </figure>
+        </section>
+
+        <!-- Section 5 : Bilan et prochaines étapes pour la reprise du projet -->
+        <section id="section5">
+            <h3>04 - Bilan et prochaines étapes pour la reprise du projet</h3>
+            <h4>Ce que cette première phase m'a apporté</h4>
+            <p>J'avais initié ce projet au moment où je m'interrogeais sur l'UX design et envisageais une reconversion
+                vers ce métier. Il m'a permis d'en découvrir les enjeux et de me familiariser avec les premières
+                méthodes de recherche et de conception. C'était un défi personnel que je m'étais lancé, ce qui explique
+                pourquoi il me tient particulièrement à cœur.</p>
+
+            <h4>La suite du projet</h4>
+            <p>Ce projet est actuellement en pause mais il fait partie des chantiers que je souhaite relancer dès que
+                j'aurai dégagé du temps en parallèle de mon Master. Pour la suite, je prévois de repartir de la phase
+                de recherche utilisateur en appliquant les méthodes apprises en cours afin de mener une étude plus
+                approfondie, plus juste et dénuée de biais.</p>
+            <p>Avec du recul, je remarque en effet que mon premier questionnaire orientait parfois les participants
+                vers certaines réponses au lieu de les laisser s'exprimer librement. Je multiplierai également les
+                méthodes de terrain pour recueillir des données plus riches et nuancées.</p>
+        </section>
+
+        <a href="#mainContent" class="back-to-top" id="backToTop" aria-label="Retour en haut de la page">
+            <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+        </a>
+    </main>
+
+    <footer>
+        <p>&copy; 2026. Lucila Vanhalle. Tous droits réservés.</p>
+    </footer>
+
+    <script src="https://kit.fontawesome.com/59793cee80.js" crossorigin="anonymous"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

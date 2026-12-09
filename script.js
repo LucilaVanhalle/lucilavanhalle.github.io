@@ -234,3 +234,228 @@ if (imgSerim && nextSerim && prevSerim) {
         }
     });
 }
+
+// Agrandissement des contenus
+let imagesLivrables = document.querySelectorAll(".livrable-visuel img");
+
+if (imagesLivrables.length > 0) {
+    let modale = document.createElement("div");
+    modale.className = "lightbox-modale";
+    modale.setAttribute("role", "dialog");
+    modale.setAttribute("aria-modal", "true");
+    modale.setAttribute("aria-label", "Aperçu agrandi du visuel");
+
+    modale.innerHTML = `
+        <div class="lightbox-contenu">
+            <button type="button" class="lightbox-fermer" aria-label="Fermer l'aperçu">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+            <img src="" alt="">
+            <p class="lightbox-legende"></p>
+        </div>
+    `;
+
+    document.body.appendChild(modale);
+
+    let imgModale = modale.querySelector("img");
+    let legendeModale = modale.querySelector(".lightbox-legende");
+    let btnFermerModale = modale.querySelector(".lightbox-fermer");
+    let dernierElementFocus = null;
+
+    function ouvrirModale(imageCliquee) {
+        dernierElementFocus = imageCliquee;
+        imgModale.src = imageCliquee.src;
+        imgModale.alt = imageCliquee.alt;
+
+        let figureParent = imageCliquee.closest("figure");
+        if (figureParent && figureParent.querySelector("figcaption")) {
+            legendeModale.textContent = figureParent.querySelector("figcaption").textContent;
+        } else {
+            legendeModale.textContent = "";
+        }
+
+        modale.classList.add("active");
+        btnFermerModale.focus();
+    }
+
+    function fermerModale() {
+        modale.classList.remove("active");
+        if (dernierElementFocus) {
+            dernierElementFocus.focus();
+        }
+    }
+
+    for (let i = 0; i < imagesLivrables.length; i++) {
+        let img = imagesLivrables[i];
+        img.setAttribute("tabindex", "0");
+        img.setAttribute("role", "button");
+        img.setAttribute("aria-label", "Agrandir l'image");
+
+        img.addEventListener("click", function () {
+            ouvrirModale(img);
+        });
+
+        img.addEventListener("keydown", function (event) {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                ouvrirModale(img);
+            }
+        });
+    }
+
+    btnFermerModale.addEventListener("click", fermerModale);
+
+    modale.addEventListener("click", function (event) {
+        if (event.target === modale) {
+            fermerModale();
+        }
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && modale.classList.contains("active")) {
+            fermerModale();
+        }
+    });
+}
+
+// Slider des user flows CineSwipe (5 vues)
+let imgFlowsCineswipe = document.getElementById("img-flows-cineswipe");
+let nextFlowsCineswipe = document.getElementById("next-flows-cineswipe");
+let prevFlowsCineswipe = document.getElementById("prev-flows-cineswipe");
+let legendeFlowsCineswipe = document.getElementById("legende-flows-cineswipe");
+
+if (imgFlowsCineswipe && nextFlowsCineswipe && prevFlowsCineswipe) {
+    let imagesFlowsCineswipe = [
+        "photos_webp/cineswipe_userflow_swipe.webp",
+        "photos_webp/cineswipe_userflow_profil.webp",
+        "photos_webp/cineswipe_userflow_explorer.webp",
+        "photos_webp/cineswipe_userflow_amis.webp",
+        "photos_webp/cineswipe_userflow_missions.webp"
+    ];
+
+    let altsFlowsCineswipe = [
+        "Diagramme user flow de l'écran principal Swipe de CineSwipe détaillant les quatre gestes directionnels (gauche, droite, haut, bas), l'accès aux bulles d'amis pour organiser une séance et le panneau d'informations techniques du film.",
+        "Diagramme user flow de l'onglet Profil de CineSwipe : en-tête avec niveau et barre d'XP, édition du profil, statistiques de visionnage et onglets Favoris, À voir, Vus, Mes listes et Badges.",
+        "Diagramme user flow de l'onglet Explorer de CineSwipe : sélections personnalisées Pour vous, barre de recherche thématique avec auto-complétion et tendances du moment.",
+        "Diagramme user flow de l'onglet Amis de CineSwipe : fil d'actualité, films en commun, ajout par QR code et organisation de séances de groupe avec sondage.",
+        "Diagramme user flow en cours de conception de l'onglet Missions de CineSwipe : barre d'XP, quêtes quotidiennes, hebdomadaires et d'exploration par pays ou époque, succès et classement."
+    ];
+
+    let legendesFlowsCineswipe = [
+        "1/5 — User flow de l'écran Swipe : quatre gestes directionnels, fiches techniques et bulles d'amis.",
+        "2/5 — User flow de l'onglet Profil : statistiques cinéphiles, listes personnelles et édition du profil.",
+        "3/5 — User flow de l'onglet Explorer : recommandations personnalisées, recherche thématique et tendances.",
+        "4/5 — User flow de l'onglet Amis : films en commun et organisation de séances avec sondage.",
+        "5/5 — User flow de l'onglet Missions (en cours de conception avant la pause du projet) : quêtes d'exploration, badges et XP."
+    ];
+
+    let indexFlowsCineswipe = 0;
+
+    function afficherFlowCineswipe() {
+        imgFlowsCineswipe.src = imagesFlowsCineswipe[indexFlowsCineswipe];
+        imgFlowsCineswipe.alt = altsFlowsCineswipe[indexFlowsCineswipe];
+        if (legendeFlowsCineswipe) {
+            legendeFlowsCineswipe.textContent = legendesFlowsCineswipe[indexFlowsCineswipe];
+        }
+
+        if (indexFlowsCineswipe === 0) {
+            prevFlowsCineswipe.style.display = "none";
+        } else {
+            prevFlowsCineswipe.style.display = "flex";
+        }
+
+        if (indexFlowsCineswipe === imagesFlowsCineswipe.length - 1) {
+            nextFlowsCineswipe.style.display = "none";
+        } else {
+            nextFlowsCineswipe.style.display = "flex";
+        }
+    }
+
+    nextFlowsCineswipe.addEventListener("click", function () {
+        if (indexFlowsCineswipe < imagesFlowsCineswipe.length - 1) {
+            indexFlowsCineswipe++;
+            afficherFlowCineswipe();
+            if (indexFlowsCineswipe === imagesFlowsCineswipe.length - 1) {
+                prevFlowsCineswipe.focus();
+            }
+        }
+    });
+
+    prevFlowsCineswipe.addEventListener("click", function () {
+        if (indexFlowsCineswipe > 0) {
+            indexFlowsCineswipe--;
+            afficherFlowCineswipe();
+            if (indexFlowsCineswipe === 0) {
+                nextFlowsCineswipe.focus();
+            }
+        }
+    });
+}
+
+// Slider des planches croquis + wireframes CineSwipe (3 vues)
+let imgCineswipe = document.getElementById("img-cineswipe");
+let nextCineswipe = document.getElementById("next-cineswipe");
+let prevCineswipe = document.getElementById("prev-cineswipe");
+let legendeCineswipe = document.getElementById("legende-cineswipe");
+
+if (imgCineswipe && nextCineswipe && prevCineswipe) {
+    let imagesCineswipe = [
+        "photos_webp/cineswipe_wireframe_explorer.webp",
+        "photos_webp/cineswipe_wireframe_missions.webp",
+        "photos_webp/cineswipe_wireframe_profil.webp"
+    ];
+
+    let altsCineswipe = [
+        "Comparaison entre le croquis papier et le wireframe Figma de l'écran Explorer de CineSwipe : barre de recherche, sélections personnalisées, thèmes populaires et tendances.",
+        "Comparaison entre les croquis papier et les wireframes Figma de l'onglet Missions de CineSwipe : quêtes quotidiennes, grille de badges et classement entre amis.",
+        "Comparaison entre les croquis papier et les wireframes Figma de l'onglet Profil de CineSwipe : niveau et barre d'XP, collections de films, statistiques de visionnage et favoris."
+    ];
+
+    let legendesCineswipe = [
+        "1/3 — Écran Explorer : du croquis papier au wireframe Figma pour chercher par thème, ambiance ou recommandation d'amis.",
+        "2/3 — Onglet Missions : quêtes d'exploration, badges à débloquer et classement amical.",
+        "3/3 — Onglet Profil : suivi du niveau d'XP, listes de films et statistiques cinéphiles."
+    ];
+
+    let indexCineswipe = 0;
+
+    function afficherVueCineswipe() {
+        imgCineswipe.src = imagesCineswipe[indexCineswipe];
+        imgCineswipe.alt = altsCineswipe[indexCineswipe];
+        if (legendeCineswipe) {
+            legendeCineswipe.textContent = legendesCineswipe[indexCineswipe];
+        }
+
+        if (indexCineswipe === 0) {
+            prevCineswipe.style.display = "none";
+        } else {
+            prevCineswipe.style.display = "flex";
+        }
+
+        if (indexCineswipe === imagesCineswipe.length - 1) {
+            nextCineswipe.style.display = "none";
+        } else {
+            nextCineswipe.style.display = "flex";
+        }
+    }
+
+    nextCineswipe.addEventListener("click", function () {
+        if (indexCineswipe < imagesCineswipe.length - 1) {
+            indexCineswipe++;
+            afficherVueCineswipe();
+            if (indexCineswipe === imagesCineswipe.length - 1) {
+                prevCineswipe.focus();
+            }
+        }
+    });
+
+    prevCineswipe.addEventListener("click", function () {
+        if (indexCineswipe > 0) {
+            indexCineswipe--;
+            afficherVueCineswipe();
+            if (indexCineswipe === 0) {
+                nextCineswipe.focus();
+            }
+        }
+    });
+}
