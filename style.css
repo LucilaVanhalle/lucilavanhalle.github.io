@@ -1,14 +1,97 @@
-html {
-  scroll-padding-top: 100px;
-  scroll-behavior: smooth;
-  font-size: 16px;
+/* ============================================================
+   PORTFOLIO — LUCILA VANHALLE
+   ============================================================
+
+   Feuille de styles commune à la page d'accueil
+   et aux études de cas UX/UI Design.
+
+   SOMMAIRE
+
+   01. Variables CSS et identité visuelle
+   02. Réinitialisation et styles généraux
+   03. Structure commune
+   04. Navigation
+   05. Hero section
+   06. Présentation et parcours académique
+   07. Projets UX/UI Design
+   08. Univers artistique
+   09. Contact et pied de page
+   10. Études de cas
+   11. Composants interactifs
+   12. Accessibilité
+   13. Responsive design
+
+   ============================================================ */
+
+/* ============================================================
+   01. VARIABLES CSS ET IDENTITÉ VISUELLE
+   ============================================================ */
+
+:root {
+  /* Palette chromatique */
+  --couleur-fond: #000000;
+  --couleur-principale: #ffbf00;
+  --couleur-texte: #ffffff;
+  --couleur-texte-secondaire: #cccccc;
+  --couleur-texte-etude: #e4e4e7;
+  --couleur-texte-discret: #a1a1aa;
+
+  /* Fonds des composants */
+  --fond-carte: #111111;
+  --fond-livrable: #141414;
+  --fond-etape: #222222;
+
+  /* Bordures */
+  --bordure-legere: rgba(255, 255, 255, 0.1);
+  --bordure-composant: rgba(255, 255, 255, 0.12);
+
+  /* Typographie */
+  --police-principale: "Commissioner", sans-serif;
+  --police-logo: "Homemade Apple", cursive;
+
+  /* Dimensions communes */
+  --largeur-contenu: 1280px;
+  --largeur-lecture: 75ch;
+
+  /* Arrondis */
+  --radius-petit: 5px;
+  --radius-moyen: 10px;
+  --radius-grand: 15px;
 }
 
-* {
+/* ============================================================
+   02. RÉINITIALISATION ET STYLES GÉNÉRAUX
+   ============================================================ */
+
+/* Uniformisation du modèle de boîte pour faciliter
+   la gestion des dimensions et des espacements. */
+
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+
+  /* Empêcher le header fixe de masquer les titres
+       lors de la navigation par ancres. */
+  scroll-padding-top: 100px;
+}
+
+body {
+  background-color: var(--couleur-fond);
+  background-image: url("black-paper.png");
+  color: var(--couleur-texte);
+  font-family: var(--police-principale);
+  line-height: 1.6;
+}
+
+/* Hiérarchie typographique de référence */
 
 h1 {
   font-size: 2rem;
@@ -22,119 +105,153 @@ h3 {
   font-size: 1.2rem;
 }
 
-h4 {
-  font-size: 1rem;
-}
-
+h4,
 p {
   font-size: 1rem;
 }
 
-body {
-  background-color: #000000;
-  background-image: url(black-paper.png);
-  color: white;
-  font-family: "Commissioner", sans-serif;
-  line-height: 1.6;
-}
+/* ============================================================
+   03. STRUCTURE COMMUNE
+   ============================================================ */
 
-header {
-  background-color: #000000;
-  background-image: url(black-paper.png);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 15px;
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 10;
-}
+/* Compensation de la hauteur du header fixe. */
 
 main {
   padding-top: 80px;
 }
 
-/*Zone de repos pour les yeux sans toucher à la largeur de la hero section*/
+/* Limitation de la largeur du contenu pour améliorer
+   le confort de lecture sur les grands écrans.
+   La hero section conserve une composition pleine largeur. */
+
 main section:not(.hero-cinema) {
-  padding: 40px 25px;
-  max-width: 1280px;
+  max-width: var(--largeur-contenu);
   margin: 0 auto;
+  padding: 40px 25px;
 }
+
+/* Harmonisation des titres des sections. */
+
+main section h2 {
+  font-family: var(--police-principale);
+  font-size: 2.5em;
+  text-align: center;
+  color: var(--couleur-principale);
+  margin-bottom: 40px;
+}
+
+/* ============================================================
+   04. NAVIGATION
+   ============================================================ */
+
+/* 4.1 — En-tête */
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  width: 100%;
+  padding: 0 15px;
+
+  background-color: var(--couleur-fond);
+  background-image: url("black-paper.png");
+}
+
+/* 4.2 — Identité graphique */
 
 .logo {
   margin-top: 10px;
   margin-left: 10px;
-  font-family: "Homemade Apple", cursive;
+  font-family: var(--police-logo);
   font-size: 2.2em;
 }
 
 .logo a {
   text-decoration: none;
-  color: white;
+  color: var(--couleur-texte);
 }
 
+/* 4.3 — Navigation principale */
+
 .barre-de-navigation ul {
-  list-style: none;
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 10px;
+
+  list-style: none;
 }
 
 .barre-de-navigation a {
   font-size: 1em;
   font-weight: 500;
   text-decoration: none;
-  color: #fff;
+  color: var(--couleur-texte);
 }
 
+/* Retour visuel lors du survol d'un lien. */
+
 .barre-de-navigation a:hover {
-  color: #ffbf00;
+  color: var(--couleur-principale);
 }
 
 .icon-link {
   width: 24px;
   height: 24px;
   margin-left: 5px;
-  vertical-align: middle;
   padding-left: 5px;
+  vertical-align: middle;
 }
 
-/* SECTION : ACCUEIL */
+/* ============================================================
+   05. HERO SECTION
+   ============================================================ */
+
+/* La composition s'inspire de l'univers cinématographique.
+   Les photographies encadrent mon identité professionnelle
+   afin de créer un lien entre mon parcours artistique et l'UX. */
 
 .hero-cinema {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 20px 15px;
-  min-height: 90vh;
   justify-content: center;
+
+  min-height: 90vh;
+  padding: 20px 15px;
 }
 
+/* 5.1 — Présentation professionnelle */
+
 .hero-titre {
+  order: 2;
   text-align: center;
   padding: 30px 0;
-  order: 2;
 }
 
 .hero-titre h1 {
-  font-family: "Commissioner", sans-serif;
   font-size: 3.5em;
-  color: #fff;
+  color: var(--couleur-texte);
 }
 
 .hero-titre h2 {
-  font-family: "Commissioner", sans-serif;
   font-size: 1.2em;
   font-weight: 300;
 }
+
+/* 5.2 — Composition photographique */
 
 .hero-media {
   display: flex;
   flex-direction: column;
   gap: 20px;
+
   width: 100%;
   max-width: 350px;
 }
@@ -147,17 +264,20 @@ main section:not(.hero-cinema) {
   order: 3;
 }
 
+/* Conservation d'un format cinématographique 16:9
+   indépendamment des dimensions originales des images. */
+
 .media-item {
   position: relative;
-  border-radius: 15px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+
+  border-radius: var(--radius-grand);
+  border: 2px solid var(--bordure-legere);
+
   box-shadow:
     0 0 15px rgba(0, 0, 0, 0.7),
     inset 0 0 10px rgba(0, 0, 0, 0.5);
-  overflow: hidden;
-  /* TRÈS IMPORTANT */
-  border: 2px solid rgba(255, 255, 255, 0.1);
-
-  aspect-ratio: 16 / 9;
 }
 
 .media-item iframe,
@@ -166,34 +286,17 @@ main section:not(.hero-cinema) {
   position: absolute;
   top: 0;
   left: 0;
+
   width: 100%;
   height: 100%;
   border: none;
 }
 
+/* Remplir le conteneur sans déformer la photographie. */
+
 .media-item img {
   object-fit: cover;
   object-position: center 45%;
-}
-
-main section h2 {
-  font-family: "Commissioner", sans-serif;
-  font-size: 2.5em;
-  margin-bottom: 40px;
-  text-align: center;
-  color: #ffbf00;
-}
-
-footer {
-  text-align: center;
-  padding: 30px 15px;
-  font-size: 0.9em;
-}
-
-footer h2 {
-  font-family: "Commissioner", sans-serif;
-  font-size: 2.5em;
-  margin-bottom: 20px;
 }
 
 /* SECTION : À PROPOS */
