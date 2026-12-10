@@ -1729,11 +1729,28 @@ a:focus {
   }
 }
 
-/* =====================================
-   ADAPTATION MOBILE
-   ===================================== */
+/* ============================================================
+   13. RESPONSIVE DESIGN
+   ============================================================ */
+
+/* Adaptation de l'interface en fonction de l'espace disponible.
+
+   Objectifs :
+   - Préserver la hiérarchie visuelle du contenu.
+   - Faciliter la navigation sur les écrans tactiles.
+   - Éviter les débordements horizontaux.
+   - Maintenir le confort de lecture.
+   - Conserver l'identité visuelle du portfolio.
+*/
+
+
+/* 13.1 — Smartphones (jusqu'à 767 px) */
 
 @media screen and (max-width: 767px) {
+
+  /* Navigation
+       Le header n'est plus fixe afin de libérer
+       davantage d'espace pour la consultation du contenu. */
 
   html {
     scroll-padding-top: 16px;
@@ -1742,8 +1759,8 @@ a:focus {
   header {
     position: static;
     flex-direction: column;
-    padding: 10px 16px;
     gap: 12px;
+    padding: 10px 16px;
   }
 
   .logo {
@@ -1760,6 +1777,9 @@ a:focus {
     gap: 4px 16px;
   }
 
+  /* Agrandissement des zones interactives
+       pour faciliter la navigation tactile. */
+
   .barre-de-navigation a {
     display: inline-flex;
     align-items: center;
@@ -1770,6 +1790,11 @@ a:focus {
   main {
     padding-top: 0;
   }
+
+
+  /* Hero section
+       L'identité professionnelle devient prioritaire
+       par rapport aux éléments photographiques. */
 
   .hero-cinema {
     min-height: auto;
@@ -1782,6 +1807,9 @@ a:focus {
     width: 100%;
     padding: 20px 0;
   }
+
+  /* Adaptation progressive de la taille du titre
+       sans multiplier les points de rupture. */
 
   .hero-titre h1 {
     font-size: clamp(2rem, 8vw, 3rem);
@@ -1798,6 +1826,10 @@ a:focus {
     font-size: 1rem;
     font-weight: 400;
   }
+
+  /* Réorganisation des photographies en deux rangées
+       afin de conserver l'identité cinématographique
+       sans repousser le contenu principal. */
 
   .hero-media {
     display: grid;
@@ -1818,6 +1850,9 @@ a:focus {
     border-radius: 6px;
   }
 
+
+  /* Espacements et hiérarchie typographique */
+
   main section:not(.hero-cinema) {
     padding: 32px 16px;
   }
@@ -1833,6 +1868,9 @@ a:focus {
     margin-bottom: 24px;
   }
 
+
+  /* Cartes des projets UX/UI */
+
   .carte-projet {
     min-width: 0;
     padding: 20px 16px;
@@ -1847,10 +1885,13 @@ a:focus {
   }
 
   .cta-bouton {
+    min-height: 44px;
     padding: 12px 16px;
     text-align: center;
-    min-height: 44px;
   }
+
+
+  /* Univers artistique et contact */
 
   .gallery-title {
     font-size: 1.5rem;
@@ -1861,6 +1902,11 @@ a:focus {
     gap: 12px;
   }
 
+
+  /* Navigation au sein des études de cas
+       Les cartes deviennent un sommaire vertical
+       afin de limiter l'encombrement horizontal. */
+
   .cards {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -1868,37 +1914,42 @@ a:focus {
   }
 
   .card {
-    width: 100%;
-    padding: 20px;
     display: flex;
     align-items: center;
     justify-content: flex-start;
     gap: 16px;
+
+    width: 100%;
+    padding: 20px;
   }
 
   .card .icon {
-    font-size: 1.5rem;
     flex-shrink: 0;
+    font-size: 1.5rem;
   }
 
   .card .heading {
-    font-size: 1rem;
     margin: 0;
+    font-size: 1rem;
   }
 
   .card .number {
     position: static;
+    flex-shrink: 0;
+
     padding: 0;
     background: transparent;
     border-radius: 0;
-    flex-shrink: 0;
   }
 
   .number .text {
-    color: #ffbf00;
     margin: 0;
     font-size: 1.2rem;
+    color: var(--couleur-principale);
   }
+
+  /* Suppression de l'animation décorative des cartes
+       sur les écrans de petite taille. */
 
   .number::after {
     display: none;
@@ -1911,9 +1962,14 @@ a:focus {
   .card:hover .icon,
   .card:hover .heading,
   .card:hover .content {
-    color: #ffffff;
+    color: var(--couleur-texte);
     fill: currentColor;
   }
+
+
+  /* Graphique comparatif SEO
+       Réduction des espacements pour conserver
+       les quatre colonnes sur un même écran. */
 
   .seo-chart {
     padding: 16px 8px;
@@ -1930,9 +1986,9 @@ a:focus {
   }
 
   .chart-label {
+    min-height: 3em;
     font-size: 0.75rem;
     overflow-wrap: anywhere;
-    min-height: 3em;
   }
 
   .chart-value,
@@ -1944,6 +2000,33 @@ a:focus {
   .chart-bar-area {
     height: 180px;
   }
+
+
+  /* Livrables UX/UI
+       Les images s'adaptent à leur conteneur
+       sans perdre leurs proportions originales. */
+
+  .case-study .livrable-visuel {
+    padding: 10px;
+  }
+
+  .livrable-visuel img,
+  .livrable-visuel .slider-box img,
+  #img-refonte {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: none;
+  }
+
+  .livrable-visuel img:hover {
+    transform: none;
+  }
+
+
+  /* Lightbox
+       Optimisation de l'espace disponible pour
+       la consultation des livrables sur smartphone. */
 
   .lightbox-modale {
     padding: 12px;
@@ -1965,18 +2048,178 @@ a:focus {
   }
 }
 
+/* 13.2 — Comparaison des interfaces sur petits écrans */
+
+/* Passage d'une disposition horizontale à une
+   disposition verticale pour préserver la lisibilité
+   des captures et des résultats de l'analyse. */
+
+@media screen and (max-width: 768px) {
+
+  .comparatif {
+    flex-direction: column;
+  }
+}
+
+/* 13.3 — Consultation des personas */
+
+/* Les fiches personas sont présentées successivement
+   lorsque l'espace disponible ne permet plus
+   une comparaison simultanée confortable. */
+
+@media screen and (max-width: 900px) {
+
+  .personas-grille {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* 13.4 — Tablettes et ordinateurs (à partir de 768 px) */
+
+/* Exploitation de l'espace horizontal disponible
+   pour présenter plusieurs contenus simultanément. */
+
+@media screen and (min-width: 768px) {
+
+  /* Navigation */
+
+  .barre-de-navigation a {
+    font-size: 1em;
+  }
+
+  .barre-de-navigation ul {
+    gap: 25px;
+  }
+
+
+  /* Hero section
+       Composition en trois colonnes inspirée
+       de l'univers cinématographique. */
+
+  .hero-cinema {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1fr;
+    align-items: center;
+    gap: 30px;
+
+    padding: 40px;
+  }
+
+  .hero-media,
+  .hero-titre {
+    order: 0;
+    max-width: 100%;
+  }
+
+  .hero-media {
+    flex-direction: column;
+    gap: 20px;
+
+    max-width: 350px;
+    justify-self: center;
+  }
+
+  .hero-titre h1 {
+    font-size: 5em;
+  }
+
+  .hero-titre h2 {
+    font-size: 1.5em;
+  }
+
+
+  /* Présentation personnelle */
+
+  .a-propos-contenu {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 50px;
+  }
+
+  .a-propos-photo {
+    display: flex;
+    justify-content: center;
+    flex-basis: 33%;
+
+    margin-top: 15px;
+  }
+
+  .a-propos-bio {
+    flex-basis: 67%;
+    text-align: left;
+  }
+
+
+  /* Présentation des projets */
+
+  .projets-film-container {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .projets-ux-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+
+  /* Galeries photographiques */
+
+  .gallery-grid-horizontal {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .gallery-grid-mix {
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: auto auto;
+
+    grid-template-areas:
+      "main-img side-img-1"
+      "main-img side-img-2";
+  }
+
+  .gallery-grid-duo {
+    grid-template-columns: repeat(2, 1fr);
+    align-items: center;
+  }
+
+  .gallery-grid-mix .item-1 {
+    grid-area: main-img;
+    min-height: 400px;
+  }
+
+  .gallery-grid-mix .item-2 {
+    grid-area: side-img-1;
+  }
+
+  .gallery-grid-mix .item-3 {
+    grid-area: side-img-2;
+  }
+}
+
+/* 13.5 — Écrans intermédiaires (768 à 1023 px) */
+
+/* Adaptation de la composition pour éviter une
+   transition trop brutale entre smartphone et ordinateur. */
+
 @media screen and (min-width: 768px) and (max-width: 1023px) {
 
   .hero-cinema {
-    gap: 16px;
-    padding: 24px;
     grid-template-columns:
       minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr);
+
+    gap: 16px;
+    padding: 24px;
   }
 
   .hero-titre h1 {
     font-size: 2.5rem;
   }
+
+  /* Présentation des étapes sur deux colonnes
+       pour conserver des cartes suffisamment larges. */
 
   .cards {
     display: grid;
@@ -1989,65 +2232,15 @@ a:focus {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+/* 13.6 — Écrans larges (à partir de 900 px) */
 
-  html {
-    scroll-behavior: auto;
-  }
+/* Présentation simultanée des trois études de cas
+   pour faciliter leur découverte par le visiteur. */
 
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
-}
+@media screen and (min-width: 900px) {
 
-@media screen and (max-width: 900px) {
-  .personas-grille {
-    grid-template-columns: minmax(0, 1fr);
-    max-width: 480px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-}
-
-/* Adaptation responsive des livrables */
-
-.livrable-visuel,
-.personas-grille,
-.slider-box {
-  min-width: 0;
-  max-width: 100%;
-}
-
-.livrable-visuel {
-  max-width: min(100%, 850px);
-}
-
-.livrable-visuel img {
-  display: block;
-  height: auto;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-@media screen and (max-width: 767px) {
-
-  .case-study .livrable-visuel {
-    padding: 10px;
-  }
-
-  .livrable-visuel img,
-  .livrable-visuel .slider-box img,
-  #img-refonte {
-    max-width: 100%;
-    max-height: none;
-    width: auto;
-    height: auto;
-  }
-
-  .livrable-visuel img:hover {
-    transform: none;
+  .projets-ux-container {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
   }
 }
